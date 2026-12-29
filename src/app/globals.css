@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-obsidian-900 dark:text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200;
+    overflow-x: hidden;
+  }
+}
+
+.gradient-text {
+  background-image: linear-gradient(
+    115deg,
+    #06b6d4 0%,
+    #38bdf8 25%,
+    #818cf8 55%,
+    #c084fc 80%,
+    #22d3ee 100%
+  );
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 7s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/75 dark:bg-obsidian-800/65 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg shadow-slate-900/5 dark:shadow-black/30;
+}
+
+.architectural-grid {
+  background-image: radial-gradient(
+    rgba(100, 116, 139, 0.22) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+.dark .architectural-grid {
+  background-image: radial-gradient(
+    rgba(148, 163, 184, 0.14) 1px,
+    transparent 1px
+  );
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-text {
+    animation: none;
+  }
+}
